@@ -90,4 +90,4 @@ Kitefolio is a learning simulator. Orders do not reach an exchange and have no e
 
 ## Portfolio notes
 
-See [docs/portfolio.md](docs/portfolio.md) for the walkthrough, design decisions, and resume descriptions.
+See [docs/portfolio.md](docs/portfolio.md) for the walkthrough, design decisions, and resume descriptions. Use [docs/INTERVIEW_PREP.md](docs/INTERVIEW_PREP.md) to prepare basic, moderate, and advanced project explanations.
