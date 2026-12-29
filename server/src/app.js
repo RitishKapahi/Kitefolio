@@ -8,8 +8,7 @@ import { fileURLToPath } from "node:url";
 import { holdings, positions, summary, watchlist } from "./data.js";
 import { authRouter } from "./routes/auth.js";
 import { portfolioRouter } from "./routes/portfolio.js";
-import { databaseConfigured } from "./config/database.js";
-import mongoose from "mongoose";
+import { connectDatabase, databaseConfigured } from "./config/database.js";
 import { getQuotes, getStockQuote, searchStocks, getPriceHistory } from "./services/market.js";
 
 export const app = express();
@@ -34,9 +33,14 @@ app.use(cookieParser());
 app.use(express.json({ limit: "32kb" }));
 
 app.get("/health", (_req, res) => res.json({ status: "ok", service: "kitefolio-api" }));
-app.get("/readyz", (_req, res) => {
-  const ready = !databaseConfigured() || mongoose.connection.readyState === 1;
-  return res.status(ready ? 200 : 503).json({ status: ready ? "ready" : "not-ready", persistence: databaseConfigured() ? "mongodb" : "browser-demo" });
+app.get("/readyz", async (_req, res) => {
+  const persistence = databaseConfigured() ? "mongodb" : "browser-demo";
+  try {
+    if (databaseConfigured()) await connectDatabase();
+    return res.json({ status: "ready", persistence });
+  } catch {
+    return res.status(503).json({ status: "not-ready", persistence });
+  }
 });
 app.get("/api/market/watchlist", (_req, res) => res.json({ data: watchlist }));
 app.get("/api/market/quotes", rateLimit({ windowMs: 60000, limit: 60, standardHeaders: "draft-7", legacyHeaders: false }), async (req, res, next) => {

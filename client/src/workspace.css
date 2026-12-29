@@ -1,4 +1,22 @@
 .dashboard-app .panel + .panel, .holdings-panel { margin-top: 18px; }
+.app-shell.account-open > :not(.dialog-backdrop) { filter: blur(4px); }
+.app-shell > :not(.dialog-backdrop) { transition: filter 180ms ease; }
+.route-transition { animation: route-enter 220ms ease-out both; }
+@keyframes route-enter { from { opacity: 0; transform: translateY(7px); } to { opacity: 1; transform: translateY(0); } }
+.dialog-backdrop { animation: backdrop-enter 180ms ease-out both; }
+.account-dialog { animation: dialog-enter 200ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes backdrop-enter { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dialog-enter { from { opacity: 0; transform: translateY(8px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+.marketing-nav.page-width { position: sticky; top: 0; z-index: 40; width: 100%; max-width: none; padding-left: clamp(20px, 3.5vw, 64px); padding-right: clamp(20px, 3.5vw, 64px); }
+.marketing-nav .nav-links { flex: 1; justify-content: space-evenly; gap: clamp(18px, 3vw, 52px); margin-inline: clamp(28px, 5vw, 96px); }
+@media (max-width: 680px) { .marketing-nav .nav-links { flex: initial; justify-content: flex-start; gap: 17px; margin: 0; } }
+.dashboard-app .app-header { position: sticky; top: 0; z-index: 30; }
+.dashboard-layout { grid-template-columns: 220px minmax(0, 1fr) 310px; }
+.dashboard-app .app-sidebar { position: sticky; top: 68px; align-self: start; height: calc(100vh - 68px); overflow-y: auto; }
+@media (max-width: 1120px) { .dashboard-layout { grid-template-columns: 220px minmax(0, 1fr) 275px; } }
+@media (max-width: 900px) { .dashboard-layout { grid-template-columns: 220px minmax(0, 1fr); } }
+@media (max-width: 680px) { .dashboard-app .app-sidebar { position: fixed; top: 60px; bottom: 0; left: 0; width: 240px; height: auto; overflow-y: auto; } }
+@media (max-width: 540px) { .dashboard-app .app-sidebar { top: 96px; } }
 .workspace-nav { display: grid; gap: 3px; }
 .workspace-sidebar .sidebar-bottom { padding: 16px 0 2px; margin-top: auto; border-top: 1px solid var(--line); }
 .sidebar-home { width: 100%; display: flex; align-items: center; gap: 10px; padding: 12px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); color: var(--ink); text-align: left; }

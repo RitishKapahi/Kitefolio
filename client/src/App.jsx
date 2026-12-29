@@ -14,6 +14,8 @@ export default function App({ onAccount, user, onLogout }) {
   }, []);
   const openWorkspace = () => { window.location.hash = "workspace"; setRoute("workspace"); };
   if (route === "workspace") return <Suspense fallback={<div className="loading-screen">Loading workspace…</div>}><Workspace onBack={() => { window.location.hash = "/"; setRoute("/"); }} onAccount={onAccount} user={user} onLogout={onLogout} /></Suspense>;
-  if (route === "/" || !route.startsWith("/")) return <HomePage onAccount={onAccount} onOpenDashboard={openWorkspace} />;
-  return <PublicPage route={route.slice(1)} onAccount={onAccount} onOpenDashboard={openWorkspace} />;
+  const page = route === "/" || !route.startsWith("/")
+    ? <HomePage onAccount={onAccount} onOpenDashboard={openWorkspace} />
+    : <PublicPage route={route.slice(1)} onAccount={onAccount} onOpenDashboard={openWorkspace} />;
+  return <div key={route} className="route-transition">{page}</div>;
 }

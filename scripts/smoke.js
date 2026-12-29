@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { app } from "../server/src/app.js";
+import app from "../app.js";
 
 const server = app.listen(0, "127.0.0.1");
 delete process.env.TWELVE_DATA_API_KEY;

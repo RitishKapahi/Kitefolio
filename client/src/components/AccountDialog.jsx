@@ -20,6 +20,11 @@ export default function AccountDialog({ onClose, onSuccess, initialMode = "login
   }, [onClose]);
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   const [status, setStatus] = useState({ loading: false, error: "", success: "" });
+  useEffect(() => {
+    if (!status.success) return undefined;
+    const timer = window.setTimeout(onClose, 1800);
+    return () => window.clearTimeout(timer);
+  }, [status.success, onClose]);
   const update = (key) => (event) => setForm((current) => ({ ...current, [key]: event.target.value }));
   async function submit(event) {
     event.preventDefault(); setStatus({ loading: true, error: "", success: "" });

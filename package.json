@@ -7,7 +7,7 @@
   "workspaces": ["client", "server"],
   "scripts": {
     "dev": "concurrently -k -n API,WEB -c cyan,magenta \"npm run dev -w server\" \"npm run dev -w client\"",
-    "build": "npm run build -w client",
+    "build": "npm run build -w client && node scripts/prepare-vercel.js",
     "start": "npm run start -w server",
     "test": "npm run test -w server && npm run test -w client",
     "smoke": "node scripts/smoke.js"

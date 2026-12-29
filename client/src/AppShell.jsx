@@ -21,5 +21,9 @@ export default function AppShell() {
     await authenticate("logout", {});
     setUser(null);
   }
-  return <>{accountNotice && <p className="form-message error" role="status">{accountNotice}</p>}<App onAccount={setAccountMode} user={user} onLogout={logout} />{accountMode && <AccountDialog initialMode={accountMode} onClose={() => setAccountMode(null)} onSuccess={(account) => { setUser(account); setAccountMode(null); }} />}</>;
+  return <div className={`app-shell${accountMode ? " account-open" : ""}`}>
+    {accountNotice && <p className="form-message error" role="status">{accountNotice}</p>}
+    <App onAccount={setAccountMode} user={user} onLogout={logout} />
+    {accountMode && <AccountDialog initialMode={accountMode} onClose={() => setAccountMode(null)} onSuccess={(account) => { setUser(account); setAccountMode(null); }} />}
+  </div>;
 }
